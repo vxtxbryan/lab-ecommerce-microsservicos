@@ -627,15 +627,15 @@ As quatro APIs expõem `/metrics` para o Prometheus e registram logs JSON de req
 
 Ideias para evoluir o projeto:
 
-- [x] **GitOps com Argo CD**: app-of-apps, projeto restrito, sincronização automática dos quatro serviços e promoção de imagens por PR; instalação em cluster pendente.
+- [x] **GitOps com Argo CD**: app-of-apps, projeto restrito, sincronização automática dos quatro serviços e promoção de imagens por PR; sincronizado e validado no EKS em 27/11/2026.
 - [x] **Observabilidade** com Prometheus e Grafana: métricas das APIs e Kubernetes, dashboard e alertas; validada em EKS temporário em 27/11/2026.
 - [x] **Persistência e IRSA no EKS** validados com recriação dos pods e teste de acesso entre tabelas.
 - [x] **Ingress interno para orders** com AWS Load Balancer Controller e IRSA, validado pelo DNS do ALB dentro da VPC.
 - [x] **Endurecimento de segurança**: usuário não-root nos containers e `securityContext`; NetworkPolicy fica para expansão futura.
 - [x] **Executar pytest e validar Terraform e Helm na CI**, com scan de configuração.
-- [ ] **Gerenciamento de segredos** com External Secrets e AWS Secrets Manager.
+- [x] **Gerenciamento de segredos** com External Secrets, IRSA e AWS Secrets Manager, validado em runtime segundo relato do autor.
 
-Em 27/11/2026, recriamos o EKS temporariamente e validamos checkout, persistência DynamoDB/IRSA, Karpenter, ALB interno e Prometheus/Grafana; depois removemos os recursos de execução para evitar custos. A configuração GitOps está versionada, mas a instalação do Argo CD e a sincronização dos serviços ainda precisam de um cluster ativo. Permanecem os budgets e o bucket S3 do state, que têm ciclo de vida separado. Consulte [docs/ROADMAP.md](docs/ROADMAP.md) para resultados e limites, e [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md) para instalação e demonstração.
+Em 27/11/2026, recriamos o EKS temporariamente e validamos checkout, persistência DynamoDB/IRSA, Karpenter, ALB interno e Prometheus/Grafana; depois removemos os recursos de execução para evitar custos. Argo CD foi instalado no EKS temporário e sincronizou as quatro aplicações em 27/11/2026; o cluster foi removido após a validação. External Secrets foi validado em runtime segundo relato do autor. O repositório registra sua configuração e validação local, mas não encontrei evidência independente da validação de runtime. Permanecem os budgets e o bucket S3 do state, que têm ciclo de vida separado. Consulte [docs/ROADMAP.md](docs/ROADMAP.md) para resultados e limites, e [docs/OBSERVABILITY.md](docs/OBSERVABILITY.md) para instalação e demonstração.
 
 ## Licença
 
