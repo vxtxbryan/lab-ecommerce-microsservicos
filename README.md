@@ -67,7 +67,7 @@ A CI valida o código, publica imagens com SHA imutável e propõe a promoção 
 ### Visão da infraestrutura
 
 ```mermaid
-flowchart LD
+flowchart TD
     dev["Desenvolvedor<br/>git push"] --> gha["GitHub Actions<br/>build, Trivy, push"]
     dev --> repo["GitHub<br/>main e PR de promoção"]
     gha -->|"abre PR com os SHAs"| repo
